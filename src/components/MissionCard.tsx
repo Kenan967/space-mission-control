@@ -1,0 +1,3 @@
+import Link from "next/link";
+import type { Mission } from "@/lib/data";
+export default function MissionCard({mission}:{mission:Mission}){return <article className="card"><div className="mission-art">{mission.image}</div><div className="section-head"><span className="tag">{mission.status}</span><span className="muted">{mission.date}</span></div><h3 style={{fontSize:19,margin:"8px 0"}}>{mission.name}</h3><p className="muted">Destination: {mission.destination}</p><div className="progress"><span style={{width:`${mission.progress}%`}}/></div><div className="section-head"><small className="muted">Mission progress</small><strong>{mission.progress}%</strong></div><Link className="btn btn-secondary" href={`/missions/${mission.id}`}>View Details →</Link></article>}

@@ -1,0 +1,2 @@
+import {getAstronauts} from "@/lib/data";
+export default async function CrewSlot({searchParams}:{searchParams:Promise<{mockError?:string}>}){const params=await searchParams;if(params.mockError==="crew")throw new Error("Mock crew slot error");const people=await getAstronauts();return <div className="card"><h2>Crew roster</h2>{people.slice(0,4).map(p=><p className="muted" key={p.id}>{p.name} · {p.role}</p>)}</div>;}

@@ -1,0 +1,3 @@
+import PageTitle from "@/components/PageTitle";
+import {getSatellites} from "@/lib/data";
+export default async function Satellites(){const items=await getSatellites();return <><PageTitle eyebrow="Orbital assets" title="Satellite network" description="A status overview of the satellites supporting observation, communication and science."/><div className="grid grid-3">{items.map(s=><div className="card" key={s.id}><div style={{fontSize:34}}>🛰️</div><h2 style={{marginTop:10}}>{s.name}</h2><span className="tag">{s.status}</span><p className="muted">Orbit: {s.orbit}<br/>Purpose: {s.purpose}</p></div>)}</div></>;}

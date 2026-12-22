@@ -1,0 +1,1 @@
+export default function PageTitle({eyebrow,title,description}:{eyebrow:string;title:string;description:string}){return <div className="hero"><div className="eyebrow">{eyebrow}</div><h1>{title}</h1><p className="muted" style={{maxWidth:700}}>{description}</p></div>}
